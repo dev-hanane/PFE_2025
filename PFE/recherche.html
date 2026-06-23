@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <title>Recherche de Médecins - DocTaza</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f5f6f7;
+        }
+
+        .navbar {
+            background: white;
+            padding: 8px 0;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #2d2d2d;
+            text-decoration: none;
+        }
+
+        .navbar-brand i {
+            font-size: 1.3rem;
+            margin-right: 6px;
+            color: #4FC3F7;
+        }
+
+        .navbar img {
+            height: 20px;
+        }
+
+        .search-section {
+            padding: 15px 0;
+            background: white;
+        }
+
+       
+        .motivation-text h2 {
+            font-size: 1.8rem;
+            color: #2d2d2d;
+            margin-bottom: 10px;
+            font-weight: 400;
+            color:#35444b;
+        }
+
+        .search-box {
+           
+            padding: 20px;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-input-container {
+            display: flex;
+            position: relative;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 15px 20px;
+            border-radius: 50px;
+            border: 2px solid #e0e0e0;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: #4FC3F7;
+            box-shadow: 0 0 0 3px rgba(79, 195, 247, 0.2);
+        }
+
+        .search-button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            bottom: 5px;
+            background: linear-gradient(135deg, #4FC3F7 0%, #3da8d8 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 0 25px;
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-button:hover {
+            background: linear-gradient(135deg, #3da8d8 0%, #2d8ab8 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(79, 195, 247, 0.3);
+        }
+
+        .search-button i {
+            margin-right: 8px;
+        }
+
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 30px;
+            margin-bottom: 25px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .specialty-card {
+            background: white;
+            padding: 15px;
+            border-radius: 18px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+
+        .specialty-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            border-color: #4FC3F7;
+        }
+
+        .specialty-card i {
+            font-size: 1.8rem;
+            color: #4FC3F7;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .specialty-card:hover i {
+            transform: scale(1.1);
+        }
+
+        .specialty-card h3 {
+            font-size: 1rem;
+            color: #2d2d2d;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .specialty-card p {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 15px 0;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .doctor-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .doctor-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .doctor-info {
+            padding: 15px;
+        }
+
+        .doctor-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: #2d2d2d;
+            font-weight: 600;
+        }
+
+        .doctor-specialty {
+            color: #4FC3F7;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .doctor-rating {
+            color: #FFD700;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .doctor-location {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .doctor-location i {
+            margin-right: 5px;
+            color: #4FC3F7;
+        }
+
+        .doctor-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-book {
+            background: linear-gradient(135deg, #4FC3F7 0%, #3da8d8 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-book:hover {
+            background: linear-gradient(135deg, #3da8d8 0%, #2d8ab8 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(79, 195, 247, 0.3);
+        }
+
+        .btn-profile {
+            color: #4FC3F7;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-profile:hover {
+            color: #3da8d8;
+        }
+
+        .search-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-tag {
+            background: #f0f7ff;
+            color: #4FC3F7;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .search-tag i {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-tag:hover {
+            background: #e0f0ff;
+            transform: translateY(-2px);
+        }
+
+        .search-tag i:hover {
+            color: #ff5252;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title h2 {
+            font-size: 1.5rem;
+            color: #2d2d2d;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .section-title p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .search-section {
+                padding: 20px 0;
+            }
+            
+            .doctors-grid {
+                grid-template-columns: 1fr;
+                padding: 0 15px;
+            }
+
+            .specialties-grid {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 0 15px;
+            }
+
+            .motivation-text h2 {
+                font-size: 1.5rem;
+            }
+
+            .motivation-text p {
+                font-size: 0.9rem;
+            }
+
+            .search-box {
+                padding: 15px;
+                margin: 0 15px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="accueil.html">
+                <i class="fas fa-home"></i> Accueil
+            </a>
+            <div class="ms-auto">
+                <img src="logo.png" alt="Logo" class="img-fluid">
+            </div>
+        </div>
+    </nav>
+
+    <section class="search-section">
+        <div class="container">
+           
+
+            <div class="search-box">
+                <div class="search-input-container">
+                    <input type="text" class="search-input" placeholder="Rechercher un médecin, une spécialité,...">
+                    <button class="search-button">
+                        <i class="fas fa-search"></i> Rechercher
+                    </button>
+                </div>
+            </div>
+
+
+            <div class="specialties-grid">
+                <div class="specialty-card">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>Cardiologue</h3>
+                    <p>Spécialiste du cœur</p>
+                </div>
+                <div class="specialty-card">
+                    <i class="fas fa-tooth"></i>
+                    <h3>Dentiste</h3>
+                    <p>Soins dentaires</p>
+                </div>
+                <div class="specialty-card">
+                    <i class="fas fa-allergies"></i>
+                    <h3>Dermatologue</h3>
+                    <p>Spécialiste de la peau</p>
+                </div>
+                <div class="specialty-card">
+                    <i class="fas fa-stomach"></i>
+                    <h3>Gastro-entérologue</h3>
+                    <p>Spécialiste du système digestif</p>
+                </div>
+                <div class="specialty-card">
+                    <i class="fas fa-user-md"></i>
+                    <h3>Généraliste</h3>
+                    <p>Médecin traitant</p>
+                </div>
+                <div class="specialty-card">
+                    <i class="fas fa-female"></i>
+                    <h3>Gynécologue</h3>
+                    <p>Spécialiste de la santé féminine</p>
+                </div>
+                <div class="specialty-card">
+                    <i class="fas fa-brain"></i>
+                    <h3>Neurologue</h3>
+                    <p>Spécialiste du système nerveux</p>
+                </div>
+                <div class="specialty-card">
+                    <i class="fas fa-eye"></i>
+                    <h3>Ophtalmologue</h3>
+                    <p>Spécialiste des yeux</p>
+                </div>
+                <div class="specialty-card">
+                    <i class="fas fa-ear"></i>
+                    <h3>ORL</h3>
+                    <p>Oreille, Nez, Gorge</p>
+                </div>
+                <div class="specialty-card">
+                    <i class="fas fa-child"></i>
+                    <h3>Pédiatre</h3>
+                    <p>Spécialiste des enfants</p>
+                </div>
+                <div class="specialty-card">
+                    <i class="fas fa-lungs"></i>
+                    <h3>Pneumologue</h3>
+                    <p>Spécialiste des poumons</p>
+                </div>
+                <div class="specialty-card">
+                    <i class="fas fa-brain"></i>
+                    <h3>Psychiatre</h3>
+                    <p>Spécialiste de la santé mentale</p>
+                </div>
+            </div>
+
+
+            <div class="doctors-grid">
+                <div class="doctor-card">
+                    <img src="https://img.freepik.com/free-photo/doctor-with-his-arms-crossed-white-background_1368-5790.jpg" alt="Dr. Benali" class="doctor-image">
+                    <div class="doctor-info">
+                        <h3>Dr. Ahmed Benali</h3>
+                        <div class="doctor-specialty">Cardiologue</div>
+                        <div class="doctor-rating">★★★★★</div>
+                        <div class="doctor-location">
+                            <i class="fas fa-map-marker-alt"></i> 45 Avenue Hassan II, Taza
+                        </div>
+                        <div class="doctor-actions">
+                            <a href="rendezV.html?id=1" class="btn-book">Prendre RDV</a>
+                            <a href="#" class="btn-profile">Voir profil</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="doctor-card">
+                    <img src="https://img.freepik.com/free-photo/woman-doctor-wearing-lab-coat-with-stethoscope-isolated_1303-29791.jpg" alt="Dr. Alami" class="doctor-image">
+                    <div class="doctor-info">
+                        <h3>Dr. Fatima Alami</h3>
+                        <div class="doctor-specialty">Dermatologue</div>
+                        <div class="doctor-rating">★★★★☆</div>
+                        <div class="doctor-location">
+                            <i class="fas fa-map-marker-alt"></i> 123 Rue Mohammed V, Taza
+                        </div>
+                        <div class="doctor-actions">
+                            <a href="rendezV.html?id=2" class="btn-book">Prendre RDV</a>
+                            <a href="#" class="btn-profile">Voir profil</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="doctor-card">
+                    <img src="data:image/jpeg;base64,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" alt="Dr. Idrissi" class="doctor-image">
+                    <div class="doctor-info">
+                        <h3>Dr. Karim Idrissi</h3>
+                        <div class="doctor-specialty">Généraliste</div>
+                        <div class="doctor-rating">★★★★★</div>
+                        <div class="doctor-location">
+                            <i class="fas fa-map-marker-alt"></i> 78 Boulevard Moulay Rachid, Taza
+                        </div>
+                        <div class="doctor-actions">
+                            <a href="rendezV.html?id=3" class="btn-book">Prendre RDV</a>
+                            <a href="#" class="btn-profile">Voir profil</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Récupérer le terme de recherche depuis l'URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const searchQuery = urlParams.get('q');
+        
+        // Si un terme de recherche est présent, le mettre dans la barre de recherche
+        if (searchQuery) {
+            document.querySelector('.search-input').value = searchQuery;
+        }
+
+        // Gestion des spécialités
+        document.querySelectorAll('.specialty-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const specialty = this.querySelector('h3').textContent;
+                const input = document.querySelector('.search-input');
+                input.value = specialty;
+                // Déclencher la recherche
+                const searchButton = document.querySelector('.search-button');
+                if (searchButton) {
+                    searchButton.click();
+                }
+            });
+        });
+
+        // Gestion des tags de recherche
+        document.querySelectorAll('.search-tag i').forEach(icon => {
+            icon.addEventListener('click', function() {
+                this.parentElement.remove();
+            });
+        });
+    </script>
+</body>
+</html> 

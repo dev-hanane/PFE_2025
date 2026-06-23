@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <title>Contact Us Form in  Html Css</title>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+    *{
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+        font-family: 'poppins',sans-serif;
+    }
+    .contact-form{
+        position: relative;
+        min-height: 100vh;
+        z-index: 0;
+        padding: 30px;
+        justify-content: center;
+        display: grid;
+        align-items: center;
+    }
+    .container{
+        max-width: 800px;
+        margin-top: 0 auto;
+        position: relative;
+        z-index: 2;
+        opacity: 0.9;
+    }
+    .contact-form h1{
+        text-align: center;
+        font-size: 2.5rem;
+        font-weight: 400;
+        color: #fff;
+        font-family: 'poppins';
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+    .contact-form h2{
+        line-height: 40px;
+        margin-bottom: 5px;
+        font-size: 30px;
+        font-weight: 500;
+        color: #4FC3F7;
+        text-align: center;
+    }
+    .content{
+        padding: 3em 3em;
+        background: rgba(97, 95, 95, 0.95);
+        box-shadow: 2px 9px 49px -17px rgba(156, 39, 148, 0.1);
+        border-radius: 9px;
+    }
+    .carousel-item {
+        height: 100vh;
+        min-height: 300px;
+        background: no-repeat center center scroll;
+        background-size: cover;
+    }
+    .carousel-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .carousel {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+    }
+    .carousel-inner {
+        height: 100%;
+    }
+    .btn,
+    button,
+    input{
+        border-radius: 35px;
+        background: #4FC3F7;
+        border: 1px solid #4FC3F7;
+    }
+    
+    .btn:hover{
+        color: #4FC3F7;
+        transition: 0.5s ease;
+        background-color: #667777;
+    }
+    .contact-form form{
+        margin: 30px 0;
+    }
+    .contact-form input,
+    textarea{
+        outline: none;
+        margin-bottom: 15px;
+        font-stretch: 16px;
+        color: #999;
+        padding: 14px 20px;
+        width: 100%;
+        display: inline-block;
+        box-sizing: border-box;
+        border: none;
+        background: #ececec;
+        border-radius: 12px;
+        transition: 0.3s ease;
+    }
+    .contact-form input:focus{
+        background: transparent;
+        border: 1px solid #000000;
+    }
+    .contact-form button{
+        font-size: 18px;
+        color: #fff;
+        width: 100%;
+        font-weight: 600;
+        transition: 0.3s ease;
+        padding: 14px 15px;
+    }
+    .home-btn {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        z-index: 1000;
+        background: rgba(255, 255, 255, 0.9);
+        border: none;
+        border-radius: 25px;
+        padding: 10px 20px;
+        color: #4FC3F7;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        text-decoration: none;
+    }
+    .home-btn:hover {
+        background: #4FC3F7;
+        color: white;
+        transform: translateY(-2px);
+    }
+    .logo {
+        position: fixed;
+        top: 10px;
+        right: 40px;
+        z-index: 1000;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+    }
+    .logo img {
+        width: 200%;
+        height: 200%;
+        object-fit: contain;
+        filter: brightness(0) invert(1);
+    }
+    .logo div{
+        color: white;
+        font-size: 11px;
+        margin-top: -14px;
+    }
+    .success-message {
+        display: none;
+        text-align: center;
+        padding: 20px;
+        background: rgba(79, 195, 247, 0.1);
+        border-radius: 9px;
+        margin-top: 20px;
+        animation: fadeIn 0.5s ease;
+    }
+    .success-message i {
+        color: #4FC3F7;
+        font-size: 40px;
+        margin-bottom: 10px;
+    }
+    .success-message p {
+        color: #4FC3F7;
+        font-size: 18px;
+        margin: 0;
+    }
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    @media(max-width:736px){
+        .content{
+            margin: 20px;
+        }
+        .home-btn, .logo {
+            padding: 8px 15px;
+        }
+        .logo {
+            width: 40px;
+            height: 40px;
+        }
+    }</style>
+</head>
+<body>
+    <a href="accueil.php" class="home-btn">
+        <i class="fas fa-home"></i>
+        Retour à l'accueil
+    </a>
+    <div class="logo">
+        <img src="logo.png" alt="DocTaza Logo">
+        <div>TAZA</div>
+    </div>
+
+    <div class="contact-form">
+        <div id="doctorCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDIOnvz-G0yF0dhHJvY6nykjNyigVRquxSlQ&s" alt="Médecin 1">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtu_S8gzmoFZR0MPT2o-qcMYF_XBFs5gphAw&s" alt="Médecin 2">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://img.freepik.com/free-photo/doctor-nurses-special-equipment_23-2148980721.jpg" alt="Médecin 3">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#doctorCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#doctorCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+
+        <div class="container">
+            <div class="content">
+                <h2>Contactez-Nous</h2>
+                <form id="contactForm" action="#" method="post">
+                    <input type="text" name="name" placeholder="Entrer votre Nom" required>
+                    <input type="email" name="email" placeholder="Entrer votre Email" required>
+                    <textarea name="message" placeholder="Message" required></textarea>                   
+                    <button type="submit" class="btn">Envoyer <i class="fas fa-paper-plane"></i></button>
+                </form>
+                <div class="success-message" id="successMessage">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Votre message a été envoyé avec succès !</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simuler l'envoi du formulaire
+            setTimeout(() => {
+                // Cacher le formulaire
+                this.style.display = 'none';
+                
+                // Afficher le message de succès
+                const successMessage = document.getElementById('successMessage');
+                successMessage.style.display = 'block';
+                
+                // Réinitialiser le formulaire
+                this.reset();
+                
+                // Rediriger vers la page d'accueil après 3 secondes
+                setTimeout(() => {
+                    window.location.href = 'contact.html';
+                }, 3000);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
